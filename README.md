@@ -15,7 +15,7 @@ Inter-process communication (IPC) allows independent processes to exchange infor
 
 IPC Studio addresses this problem by providing a visual environment for running controlled IPC experiments and observing their results. The backend creates actual operating system processes; the interface interprets their reported events and presents them in an accessible format.
 
-![IPC Studio application dashboard showing the Pipes module in its ready state](screenshots/dashboard.png)
+![IPC Studio application dashboard showing the Pipes module in its ready state](screenshots/Application%20dashboard.png)
 
 *Application dashboard: six selectable experiments, process visualization, debugging console, and report export controls.*
 
@@ -212,7 +212,7 @@ Producer ─────> [ Message Queue ] ─────> Consumer
 
 Expected result: five messages sent and received in order by the single producer-consumer pair.
 
-![Message queue experiment with five sent and five received messages](screenshots/message-queue.png)
+![Message queue experiment with five sent and five received messages](screenshots/Message_queue%20experiment.png)
 
 *Observed result: two process IDs are displayed, and all five messages were sent and received successfully. The console shows the colour-coded producer and consumer events.*
 
@@ -231,7 +231,7 @@ Two processes increment a shared counter initialized to 10. In the unsynchronize
 
 These are expected results of the controlled experiment, not a general-purpose race detection guarantee.
 
-![Race condition experiment showing counter values of 11 without a lock and 12 with a lock](screenshots/race-condition.png)
+![Race condition experiment showing counter values of 11 without a lock and 12 with a lock](screenshots/Race%20condition%20detection.png)
 
 *Observed result: the counter reached 11 without mutual exclusion and 12 with a lock, matching the controlled experiment’s expected outcomes.*
 
@@ -247,7 +247,7 @@ flowchart LR
 
 NetworkX's `find_cycle()` identifies circular dependencies. The experiment uses lock acquisition timeouts to avoid indefinite blocking and allow resource cleanup. The resulting alert demonstrates a deadlock condition in the recorded dependency graph rather than a permanent system-wide deadlock.
 
-![Deadlock experiment displaying a circular dependency warning and deadlock alert](screenshots/deadlock.png)
+![Deadlock experiment displaying a circular dependency warning and deadlock alert](screenshots/Deadlock%20detection.png)
 
 *Observed result: the console reports a circular dependency and a deadlock condition, then confirms that resources were released. This capture also shows interleaved process output, resulting in a merged PID and an incorrect visual process count.*
 
@@ -269,7 +269,7 @@ Latency    = Receive time - Send attempt start time
 
 The queue congestion warning uses an experiment-specific threshold. It is an educational indicator, not a universal performance benchmark.
 
-![Bottleneck experiment showing latency and waiting time graphs for 12 messages](screenshots/bottleneck.png)
+![Bottleneck experiment showing latency and waiting time graphs for 12 messages](screenshots/Bottleneck%20performance%20monitoring.png)
 
 *Observed result from one run: 12 messages sent and received, average latency of 1,044.5 ms, throughput of 2.77 messages/s, and a communication bottleneck alert. These values are specific to the captured run.*
 
@@ -277,11 +277,11 @@ The queue congestion warning uses an experiment-specific threshold. It is an edu
 
 The original application captures are included in the `screenshots/` directory and displayed alongside the relevant descriptions above:
 
-- [Application dashboard](screenshots/dashboard.png)
-- [Message queue experiment](screenshots/message-queue.png)
-- [Race condition detection](screenshots/race-condition.png)
-- [Deadlock detection](screenshots/deadlock.png)
-- [Bottleneck performance monitoring](screenshots/bottleneck.png)
+- [Application dashboard](screenshots/Application%20dashboard.png)
+- [Message queue experiment](screenshots/Message_queue%20experiment.png)
+- [Race condition detection](screenshots/Race%20condition%20detection.png)
+- [Deadlock detection](screenshots/Deadlock%20detection.png)
+- [Bottleneck performance monitoring](screenshots/Bottleneck%20performance%20monitoring.png)
 
 The images document actual application states and selected experimental results. No completed pipe or shared-memory experiment screenshot was supplied.
 
