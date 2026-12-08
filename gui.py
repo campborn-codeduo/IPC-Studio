@@ -150,6 +150,24 @@ class IPCStudio(ctk.CTk):
             sticky="ew"
         )
 
+        self.help_button = ctk.CTkButton(
+            sidebar,
+            text="Help & User Guide",
+            height=40,
+            fg_color="#1E293B",
+            hover_color="#334155",
+            text_color="#60A5FA",
+            command=self.show_help
+        )
+
+        self.help_button.grid(
+            row=21,
+            column=0,
+            padx=15,
+            pady=(5, 10),
+            sticky="ew"
+        )
+
 
     def create_dashboard(self):
 
@@ -766,3 +784,168 @@ class IPCStudio(ctk.CTk):
             fg_color="#2563EB",
             command=window.destroy
         ).pack(pady=10)
+
+
+
+    def show_help(self):
+
+        window = ctk.CTkToplevel(self)
+        window.title("IPC Studio - User Guide")
+        window.geometry("700x650")
+        window.minsize(500, 400)
+        window.configure(fg_color="#0B1120")
+        window.transient(self)
+
+        ctk.CTkLabel(
+            window,
+            text="IPC STUDIO USER GUIDE",
+            font=("Arial", 26, "bold"),
+            text_color="#60A5FA"
+        ).pack(pady=(25, 5))
+
+        ctk.CTkLabel(
+            window,
+            text="Learn, visualize and debug IPC mechanisms",
+            font=("Arial", 14),
+            text_color="#94A3B8"
+        ).pack(pady=(0, 15))
+
+        content = ctk.CTkScrollableFrame(
+            window,
+            fg_color="#111827",
+            corner_radius=12
+        )
+
+        content.pack(
+            fill="both",
+            expand=True,
+            padx=20,
+            pady=10
+        )
+
+        guides = [
+
+            (
+                "GETTING STARTED",
+                "Select an experiment from the sidebar "
+                "and click Run Experiment. Observe the "
+                "process visualization, debugging console "
+                "and experiment results."
+            ),
+
+            (
+                "01 | PIPE COMMUNICATION",
+                "Demonstrates one-way communication "
+                "between two independent processes.\n\n"
+                "Expected result: One message sent and "
+                "one message received successfully."
+            ),
+
+            (
+                "02 | MESSAGE QUEUE",
+                "Demonstrates producer-consumer "
+                "communication using a message queue.\n\n"
+                "Expected result: Five messages sent "
+                "and five messages received."
+            ),
+
+            (
+                "03 | SHARED MEMORY",
+                "Demonstrates how independent processes "
+                "access a common memory region.\n\n"
+                "Expected result: The reader retrieves "
+                "the data written by the writer."
+            ),
+
+            (
+                "04 | RACE CONDITION",
+                "Demonstrates concurrent access to a "
+                "shared counter.\n\n"
+                "Without lock: Counter = 11.\n"
+                "With lock: Counter = 12.\n\n"
+                "The lock prevents lost updates."
+            ),
+
+            (
+                "05 | DEADLOCK DETECTION",
+                "Demonstrates circular waiting between "
+                "two processes competing for resources.\n\n"
+                "Expected result: A circular dependency "
+                "warning and a deadlock condition alert. "
+                "Timeouts prevent indefinite blocking."
+            ),
+
+            (
+                "06 | BOTTLENECK DETECTION",
+                "Demonstrates queue congestion when "
+                "a producer is faster than a consumer.\n\n"
+                "Observe latency, waiting time, throughput "
+                "and communication performance graphs."
+            ),
+
+            (
+                "UNDERSTANDING CONSOLE COLOURS",
+                "Blue: Outgoing data.\n"
+                "Green: Received data or success.\n"
+                "Yellow: Warnings and congestion.\n"
+                "Red: Errors and deadlock alerts.\n"
+                "Cyan: Process identification numbers.\n"
+                "Purple: Performance measurements."
+            ),
+
+            (
+                "EXPORTING REPORTS",
+                "After completing an experiment, click "
+                "Export Report to save the debugging "
+                "logs as a text file."
+            )
+        ]
+
+        for heading, description in guides:
+
+            section = ctk.CTkFrame(
+                content,
+                fg_color="#1E293B",
+                corner_radius=10
+            )
+
+            section.pack(
+                fill="x",
+                padx=10,
+                pady=8
+            )
+
+            ctk.CTkLabel(
+                section,
+                text=heading,
+                font=("Arial", 15, "bold"),
+                text_color="#60A5FA",
+                anchor="w"
+            ).pack(
+                fill="x",
+                padx=15,
+                pady=(12, 5)
+            )
+
+            ctk.CTkLabel(
+                section,
+                text=description,
+                font=("Arial", 13),
+                text_color="#CBD5E1",
+                justify="left",
+                anchor="w",
+                wraplength=410
+            ).pack(
+                fill="x",
+                padx=15,
+                pady=(0, 15)
+            )
+
+        ctk.CTkButton(
+            window,
+            text="Close",
+            width=150,
+            height=35,
+            fg_color="#2563EB",
+            command=window.destroy
+        ).pack(pady=15)
