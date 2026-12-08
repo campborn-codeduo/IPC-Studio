@@ -132,6 +132,24 @@ class IPCStudio(ctk.CTk):
 
             self.nav_buttons[name] = button
 
+            self.about_button = ctk.CTkButton(
+            sidebar,
+            text="About IPC Studio",
+            height=40,
+            fg_color="#1E293B",
+            hover_color="#334155",
+            text_color="#60A5FA",
+            command=self.show_about
+        )
+
+        self.about_button.grid(
+            row=20,
+            column=0,
+            padx=15,
+            pady=(30, 10),
+            sticky="ew"
+        )
+
 
     def create_dashboard(self):
 
@@ -652,3 +670,99 @@ class IPCStudio(ctk.CTk):
                 str(error)
             )
 
+
+    def show_about(self):
+
+        window = ctk.CTkToplevel(self)
+
+        window.title("About IPC Studio")
+        window.geometry("500x540")
+        window.resizable(False, False)
+        window.configure(fg_color="#0B1120")
+        window.transient(self)
+
+        ctk.CTkLabel(
+            window,
+            text="IPC STUDIO",
+            font=("Arial", 32, "bold"),
+            text_color="#60A5FA"
+        ).pack(pady=(25, 5))
+
+        ctk.CTkLabel(
+            window,
+            text="Version 1.0.0",
+            font=("Arial", 13),
+            text_color="#94A3B8"
+        ).pack()
+
+        ctk.CTkLabel(
+            window,
+            text="Inter-Process Communication Debugger",
+            font=("Arial", 16),
+            text_color="#E2E8F0"
+        ).pack(pady=15)
+
+        ctk.CTkFrame(
+            window,
+            height=2,
+            fg_color="#334155"
+        ).pack(fill="x", padx=30, pady=10)
+
+        ctk.CTkLabel(
+            window,
+            text="DEVELOPED BY",
+            font=("Arial", 12, "bold"),
+            text_color="#94A3B8"
+        ).pack(pady=(10, 5))
+
+        ctk.CTkLabel(
+            window,
+            text="Campborn Huembi",
+            font=("Arial", 22, "bold"),
+            text_color="#FFFFFF"
+        ).pack()
+
+        ctk.CTkLabel(
+            window,
+            text="B.Tech Computer Science and Engineering\n"
+                 "Lovely Professional University",
+            font=("Arial", 14),
+            text_color="#CBD5E1"
+        ).pack(pady=10)
+
+        ctk.CTkFrame(
+            window,
+            height=2,
+            fg_color="#334155"
+        ).pack(fill="x", padx=30, pady=10)
+
+        ctk.CTkLabel(
+            window,
+            text="TECHNOLOGY STACK",
+            font=("Arial", 12, "bold"),
+            text_color="#94A3B8"
+        ).pack(pady=(10, 5))
+
+        ctk.CTkLabel(
+            window,
+            text="Python | CustomTkinter | NetworkX\n"
+                 "Matplotlib | Multiprocessing",
+            font=("Arial", 14),
+            text_color="#60A5FA"
+        ).pack(pady=5)
+
+        ctk.CTkLabel(
+            window,
+            text="Operating Systems Academic Project - 2026",
+            font=("Arial", 12),
+            text_color="#94A3B8"
+        ).pack(pady=15)
+
+        ctk.CTkButton(
+            window,
+            text="Close",
+            width=150,
+            height=35,
+            fg_color="#2563EB",
+            command=window.destroy
+        ).pack(pady=10)
