@@ -49,6 +49,8 @@ Additional interface features include:
 - Experiment execution status and progress indicator.
 - Plain-text debugging report export.
 - Background execution to keep the graphical interface responsive.
+- About window displaying application version, developer information, and technology stack.
+- Interactive, scrollable user guide covering all six experiments, expected results, console colours, and report export.
 
 ## System Architecture
 
@@ -100,7 +102,7 @@ When an experiment is selected and started, the interface launches its Python sc
 ```text
 IPC-Studio/
 ├── main.py              # Application entry point
-├── gui.py               # Main interface, experiment execution and report export
+├── gui.py               # Interface, experiments, report export, About and Help windows
 ├── pipes.py             # Pipe communication experiment
 ├── message_queue.py     # Producer-consumer queue experiment
 ├── shared_memory.py     # Shared memory communication experiment
@@ -111,12 +113,18 @@ IPC-Studio/
 ├── performance.py       # Live performance graphs
 ├── requirements.txt     # Python package dependencies
 ├── .gitignore           # Files excluded from version control
-├── screenshots/         # Actual application screenshots
-│   ├── dashboard.png
-│   ├── message-queue.png
-│   ├── race-condition.png
-│   ├── deadlock.png
-│   └── bottleneck.png
+├── screenshots/         # Application and GitHub workflow screenshots
+│   ├── Application dashboard.png
+│   ├── Bottleneck performance monitoring.png
+│   ├── Deadlock detection.png
+│   ├── Message_queue experiment.png
+│   ├── Race condition detection.png
+│   ├── About Window.png
+│   ├── About window pull request.png
+│   ├── About window successful merge.png
+│   ├── Interactive User Guide.png
+│   ├── User guide pull request.png
+│   └── proof of pull request.png
 └── README.md            # Project documentation
 ```
 
@@ -189,6 +197,7 @@ python main.py
 5. For Bottleneck Detection, inspect the performance graph and reported measurements.
 6. Once the experiment finishes, click **Export Report** to save the current debugging output as a `.txt` file.
 7. Export results before clearing the console or switching experiments.
+8. Select **About IPC Studio** for application information or **Help & User Guide** for instructions and expected results.
 
 ## How the Experiments Work
 
@@ -273,17 +282,77 @@ The queue congestion warning uses an experiment-specific threshold. It is an edu
 
 *Observed result from one run: 12 messages sent and received, average latency of 1,044.5 ms, throughput of 2.77 messages/s, and a communication bottleneck alert. These values are specific to the captured run.*
 
+## About Window
+
+The About window provides application version information, developer details, academic project context, and the technology stack. It is accessible from the sidebar and opens separately from the main experiment interface.
+
+![About IPC Studio window](screenshots/About%20Window.png)
+
+## Interactive User Guide
+
+The Help & User Guide window provides a scrollable reference for all six experiments, their expected results, the meaning of console colours, and instructions for exporting debugging reports. It supplements the educational experiments without altering their IPC algorithms.
+
+![Interactive User Guide](screenshots/Interactive%20User%20Guide.png)
+
+## GitHub Version Control & Development Workflow
+
+Git and GitHub are used to maintain revision history and integrate improvements through feature branches. The academic workflow calls for at least seven revisions, descriptive commit messages, regular pushes, and merging tested features into the main branch.
+
+The development milestones include the initial implementation, application screenshots, documentation improvements, the About window, and the interactive user guide. The final documentation update records these features and the associated GitHub workflow evidence.
+
+### Feature branches and pull requests
+
+- `feature/about-window`: introduced the About window and sidebar button.
+- `feature/user-guide`: introduced the scrollable in-app guide and sidebar Help button.
+- Documentation updates record application features, usage, and development evidence.
+
+The feature workflow is to create a branch from `main`, implement the feature, test it locally, commit with a descriptive message, push the branch to GitHub, review the pull request, and merge the tested changes into `main`.
+
+![About window pull request](screenshots/About%20window%20pull%20request.png)
+
+*About window pull request evidence.*
+
+![About window successful merge](screenshots/About%20window%20successful%20merge.png)
+
+*Screenshot supplied by the developer for the About window merge.*
+
+![User guide pull request](screenshots/User%20guide%20pull%20request.png)
+
+*User guide pull request evidence.*
+
+![Additional pull request evidence](screenshots/proof%20of%20pull%20request.png)
+
+*Additional GitHub workflow evidence.*
+
+### Revision tracking
+
+The repository's actual commit history is the authoritative record of revisions and merges. To inspect it locally:
+
+```bash
+git --no-pager log --oneline --graph --all
+git rev-list --count HEAD
+git rev-list --count --no-merges HEAD
+```
+
+The first command displays the branch and commit history; the second counts all commits reachable from the current branch, and the third excludes merge commits. Verify the count on `main` after synchronizing with GitHub. No historical development dates or unverified commit counts are asserted here.
+
 ## Screenshots
 
-The original application captures are included in the `screenshots/` directory and displayed alongside the relevant descriptions above:
+Application captures and GitHub workflow evidence are organized in the `screenshots/` directory and displayed alongside the relevant descriptions above:
 
 - [Application dashboard](screenshots/Application%20dashboard.png)
 - [Message queue experiment](screenshots/Message_queue%20experiment.png)
 - [Race condition detection](screenshots/Race%20condition%20detection.png)
 - [Deadlock detection](screenshots/Deadlock%20detection.png)
 - [Bottleneck performance monitoring](screenshots/Bottleneck%20performance%20monitoring.png)
+- [About window](screenshots/About%20Window.png)
+- [Interactive user guide](screenshots/Interactive%20User%20Guide.png)
+- [About window pull request](screenshots/About%20window%20pull%20request.png)
+- [About window merge](screenshots/About%20window%20successful%20merge.png)
+- [User guide pull request](screenshots/User%20guide%20pull%20request.png)
+- [Additional pull request evidence](screenshots/proof%20of%20pull%20request.png)
 
-The images document actual application states and selected experimental results. No completed pipe or shared-memory experiment screenshot was supplied.
+The original experiment images document selected application states and results. No completed pipe or shared-memory experiment screenshot was supplied. The newer feature and workflow images are referenced by their filenames; the actual repository and new image contents have not been independently inspected.
 
 ## Testing and Expected Results
 
@@ -311,6 +380,8 @@ python deadlock.py
 | Bottleneck | Performance metrics reported and congestion indicated under the configured slow-consumer workload |
 | GUI | Interface remains responsive during execution |
 | Report export | Current console logs saved as a text file |
+| About window | Opens from the sidebar, displays application information, and closes independently |
+| User guide | Opens from the sidebar, displays all six experiment guides, scrolls, and closes independently |
 
 These are functional test targets. Actual timing values and process IDs vary between runs and machines.
 
@@ -322,7 +393,7 @@ These are functional test targets. Actual timing values and process IDs vary bet
 - Packet animations represent observed receive events and do not measure actual kernel-level transmission speed.
 - Performance thresholds are workload-specific, and measurements can be affected by scheduling and system load.
 - Exported reports contain plain-text logs, not graphical charts or console colours.
-- Concurrent writes to standard output can interleave log lines. The captured deadlock run shows a merged PID and incorrect process count; the race condition capture also shows interleaved output. Serializing log writes or using a dedicated logging queue is a potential improvement.
+- Concurrent writes to standard output can interleave log lines. The captured deadlock run shows a merged PID and incorrect process count; the race condition capture also shows interleaved output. These captures predate the developer-reported logging fix; the corrected behavior should be confirmed using a fresh run and updated screenshots if needed.
 
 ## Future Enhancements
 
