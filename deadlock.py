@@ -8,11 +8,11 @@ def worker(name, first_lock, second_lock,
            first_resource, second_resource,
            barrier, events):
 
-    print(name, "PID:", os.getpid(), flush=True)
+        os.write(1, f"{name} PID: {os.getpid()}\n".encode())
 
-    with first_lock:
+        with first_lock:
 
-        print(name, "acquired", first_resource, flush=True)
+         print(name, "acquired", first_resource, flush=True)
         events.put(("hold", name, first_resource))
 
         # Wait until both processes hold a resource
